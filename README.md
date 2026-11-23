@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Signova — Signal processing, waveforms, filters and spectrum operations"></p>
+<p align="center"><img src="assets/banner.svg" alt="Signova"></p>
 
 # Signova
 
-**Signal processing, waveforms, filters and spectrum operations.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 

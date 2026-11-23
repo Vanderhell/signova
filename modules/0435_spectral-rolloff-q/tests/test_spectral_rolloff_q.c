@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "spectral_rolloff_q.h"
 #include <assert.h>
 #include <stdint.h>

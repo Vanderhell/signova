@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_lc_resonance_q.h"
 #include <inttypes.h>
 #include <stdint.h>

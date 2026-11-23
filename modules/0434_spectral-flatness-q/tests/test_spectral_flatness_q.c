@@ -1,5 +1,6 @@
 #include "spectral_flatness_q.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 int main(void)

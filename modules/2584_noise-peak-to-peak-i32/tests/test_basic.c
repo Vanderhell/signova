@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_pcm_peak_to_peak_i32.h"
 #include <limits.h>
 

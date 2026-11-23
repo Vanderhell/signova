@@ -1,5 +1,6 @@
 #include "../include/pc_pulse_train_count_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 int main(void) {
     pc_pulse_train_state s={0u,0u,0u}; uint32_t n=99u;

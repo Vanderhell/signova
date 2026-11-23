@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_pcm_clip_detect_i32.h"
 #include <inttypes.h>
 #include <stdint.h>

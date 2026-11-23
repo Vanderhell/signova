@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_valley_sequence_count_u32.h"
 
 #include <limits.h>

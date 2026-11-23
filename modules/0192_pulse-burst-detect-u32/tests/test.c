@@ -1,5 +1,6 @@
 #include "../include/pc_pulse_burst_detect_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 int main(void) {
     pc_pulse_burst_state s={0u,0u,0u}; bool b=true;

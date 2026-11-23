@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_pcm_envelope_q.h"
 #include <inttypes.h>
 #include <stdint.h>

@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "thd_estimate_q.h"
 #include <assert.h>
 #include <stdint.h>

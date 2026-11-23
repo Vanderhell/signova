@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_RM_PCM_PEAK_TO_PEAK_I32_H
-#define PRIMITIVECORE_RM_PCM_PEAK_TO_PEAK_I32_H
+#ifndef SIGNOVA_RM_PCM_PEAK_TO_PEAK_I32_H
+#define SIGNOVA_RM_PCM_PEAK_TO_PEAK_I32_H
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>

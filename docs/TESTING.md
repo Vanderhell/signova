@@ -25,7 +25,7 @@ GCC/Clang configurations register 144 CTest entries, including an optional `__in
 | GCC AddressSanitizer | ? | NOT RUN: sanitizer runtime unavailable in installed GCC |
 | GCC UndefinedBehaviorSanitizer | ? | NOT RUN: sanitizer runtime unavailable in installed GCC |
 
-All host builds used strict compiler warnings (`-Wall -Wextra -Wpedantic -Werror` or `/W4 /WX`). The full independent numerical review and complete per-API boundary matrix remain unfinished; passing this suite is not an exhaustive correctness claim.
+All host builds used strict compiler warnings (`-Wall -Wextra -Wpedantic -Werror` or `/W4 /WX`). The exact pushed commit `6b4a868026ac4497105a4f5ff24f412c6e6d5e34` triggered [GitHub Actions run 45848251227](https://github.com/Vanderhell/signova/actions/runs/45848251227). All eight jobs were rejected before steps began; GitHub reported failed recent payments or a spending-limit restriction. Remote validation is **NOT RUN**, not a test failure or PASS. The full independent numerical review and complete per-API boundary matrix remain unfinished; passing the local suite is not an exhaustive correctness claim.
 
 ## Integration checks
 

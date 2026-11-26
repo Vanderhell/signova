@@ -16,6 +16,7 @@ The public function bodies were migrated by namespace and include-path substitut
 - GCC ASan and UBSan: NOT RUN; the installed GCC reports no sanitizer runtime archive.
 - C header checks: 78 operation headers plus aggregate header compile independently; aggregate C++ inclusion/link passes.
 - Package `find_package`, `add_subdirectory`, direct selected-source C99 integration, optional example, whole-archive link and symbol scan: PASS. The archive defines 79 namespaced public functions and no unnamespaced global symbols.
+- Remote Actions on commit `6b4a868026ac4497105a4f5ff24f412c6e6d5e34`: NOT RUN; run `45848251227` failed before all eight jobs entered a step because GitHub reported failed recent payments or an account spending-limit restriction.
 - ESP32-S3: **HW NOT VERIFIED**. Timing, isolated flash/RAM and stack are NOT MEASURED.
 
 The checks establish build and regression evidence, not exhaustive mathematical correctness. Contract-by-contract independent oracle review, complete cross-library integration, sanitizer execution, and hardware validation remain open. Overall status: **PARTIAL**.

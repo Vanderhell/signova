@@ -1,30 +1,53 @@
-<p align="center"><img src="assets/banner.svg" alt="Signova"></p>
+<p align="center"><img src="assets/banner.svg" alt="Signova signal-processing library"></p>
 
 # Signova
 
-Digital signal coding, bit-level framing, parity, and signal utility operations.
+[![C99 CI](https://github.com/Vanderhell/signova/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Vanderhell/signova/actions/workflows/ci.yml)
+
+Signova is a modular C99 library of deterministic signal-processing and signal-measurement primitives for embedded and systems software. Its APIs cover waveform measurements, filters, spectral analysis, oscillators, pulse analysis, and signal-window utilities.
+
+The modules operate on caller-owned buffers and state. The library requires no operating system or heap allocation. Floating-point/libm requirements are avoided by the production algorithms except where individual APIs document otherwise; consult the implementation and API contract for each operation.
 
 ## Capabilities
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+- Waveform and pulse measurements, clipping, peak and valley features
+- FIR/IIR, boxcar, scalar-beta, envelope and decay operations
+- FFT/DDS/NCO helpers, Goertzel and DFT calculations, spectral metrics
+- Window functions, resonance and frequency conversions
+- Independent translation units for selective integration
 
-- C99 implementation with caller-owned inputs, outputs, and state
-- Separate source translation units for selective integration
-- No required operating-system service or dynamic allocation
+## Quick start
 
-## Build and test
+```c
+#include <stdint.h>
+#include <signova/signova_spectrum_peak_bin_u32.h>
 
-```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+int main(void)
+{
+    const uint32_t bins[] = { 1u, 7u, 3u };
+    uint32_t index = 0u;
+    if (!signova_spectrum_peak_bin_u32(bins, 3u, &index)) return 1;
+    return index == 1u ? 0 : 1;
+}
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+## CMake
 
-## Validation status
+```sh
+cmake -S . -B build -DSIGNOVA_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/signova/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+Consumers can link the `Signova::Signova` target through `add_subdirectory()` or install and load the `Signova` CMake package with `find_package(Signova CONFIG REQUIRED)`. Tests are optional and disabled by default when Signova is consumed as a dependency.
+
+For direct source integration, include the operation header under `include/signova/` and compile the corresponding `src/*.c` file. Functions using private FIR support also require `src/internal/fir_gain_dc_q.c`; CMake includes this support unit automatically.
+
+## Compatibility and validation
+
+Signova exposes 79 callable C APIs in namespaced public headers. The public API uses `signova_` function/type names and `SIGNOVA_` guards. The implementation targets strict C99. Release test checks are explicitly kept active.
+
+Validation of this source revision is in progress. Current GCC 16.1.0 Debug and Release host suites each pass 144/144 registered checks. ESP32-S3 hardware validation is **HW NOT VERIFIED**. Per-operation cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
 
 ## Documentation
 
@@ -33,6 +56,7 @@ The repository's host CI workflow is available from the [Actions page](https://g
 - [Architecture](docs/ARCHITECTURE.md)
 - [Testing](docs/TESTING.md)
 - [Performance](docs/PERFORMANCE.md)
+- [Audit](docs/AUDIT.md)
 
 ## License
 

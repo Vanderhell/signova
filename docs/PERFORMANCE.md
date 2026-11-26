@@ -1,10 +1,13 @@
-# Signova Performance and memory
+# Performance and memory
 
-## Measured project-level evidence
+No current-revision ESP32-S3 timing or isolated memory measurement is available.
 
-- ESP32-S3 project marker: `SIGNOVA_ALL51_PASS`; project test firmware binary: 353952 bytes.
-- Static RAM reported by the toolchain: 22200 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+| Metric | Status |
+|---|---|
+| Per-API cycle counts and timing distribution | NOT MEASURED |
+| Library-only flash contribution | NOT MEASURED |
+| Library static RAM contribution | NOT MEASURED |
+| Stack usage | NOT MEASURED |
+| ESP32-S3 clock/compiler configuration | HW NOT VERIFIED |
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+The library uses caller-provided input/output buffers and explicit caller-owned state. No dynamic allocation is required by the production API. These structural properties do not establish execution time, maximum stack consumption, or whole-firmware footprint. When measurements become available, separate library object contributions from startup code, runtime, and test harness.

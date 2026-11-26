@@ -1,20 +1,7 @@
-# Signova Architecture and integration
+# Architecture
 
-## Project layout
+The production library is a C99 static target with an explicit list of 78 source translation units implementing 79 callable operations. Each public operation has a namespaced header under `include/signova/`; the aggregate header is `signova/signova.h`.
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+`src/internal/` contains private `static inline` support and is not installed. The production library has no operating-system, heap, or external library requirement. CMake exports `Signova::Signova`, supports install/package consumption, and keeps tests and examples opt-in.
 
-## CMake integration
-
-```cmake
-add_subdirectory(path/to/signova)
-target_link_libraries(your_target PRIVATE signova)
-```
-
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
-
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+Preserved regression and source reference files reside under `tests/` and are excluded from installation.

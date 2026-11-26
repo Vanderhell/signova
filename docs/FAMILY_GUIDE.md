@@ -1,18 +1,12 @@
-# Signova Family Guide
+# Functional guide
 
-Project focus: Signal processing, waveforms, filters and spectrum operations.
+Signova groups low-level signal work into practical API families:
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **Waveform measurement:** DC/AC level, RMS, form/impulse/clearance factors, clipping and saturation.
+- **Peak and pulse analysis:** pulse widths, peak/valley prominence, width, sequences, and running peak-to-peak state.
+- **Filters and signal dynamics:** boxcar, FIR/IIR helpers, scalar beta, envelope, and decay operations.
+- **Frequency and oscillators:** RC/LC characteristics, Doppler conversion, DDS/NCO phase steps, and frequency-bin mappings.
+- **Spectral analysis:** DFT, Goertzel, FFT sizing/butterfly helpers, spectrum peak, centroid, flatness, rolloff, and THD estimates.
+- **Windows and transforms:** Bartlett and coherent-gain calculations, phase twiddles, and amplitude scaling.
 
-## Catalog families
-
-- `bit_operations_and_coding`: 1 candidate package(s).
-- `bounded_integer_and_overflow`: 1 candidate package(s).
-- `filters_and_measurements`: 39 candidate package(s).
-- `general_helpers`: 16 candidate package(s).
-- `q_format_and_numeric`: 22 candidate package(s).
-- `vectors_shapes_and_intersections`: 1 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+Use the per-operation headers and [API reference](API_REFERENCE.md) for units, valid ranges, return values, and failure behavior. Several operations preserve experimental naming in their public identifiers; consult their contracts before treating them as generally validated.

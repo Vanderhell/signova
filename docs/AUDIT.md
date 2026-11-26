@@ -1,17 +1,21 @@
-# Signova Audit register
+# Signova audit status
 
-## Scope and current evidence
+## Product inventory
 
-- Project scope: Signal processing, waveforms, filters and spectrum operations.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 80.
-- Candidate package assignments: 80; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 63.
-- Direct-call scan: 52 root-test source, 52 preserved module-test source, 28 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+The installed product exposes **79 callable C APIs** across 78 operation headers, plus the aggregate `signova.h`. Each public function and public type uses the `signova_` namespace; public guards and constants use `SIGNOVA_`. There are 78 operation translation units because the running peak-to-peak reset/update functions share one source. The FIR gain summation helper is private `static inline` support and is not an exported API.
 
-## Remaining audit work
+The public function bodies were migrated by namespace and include-path substitution; no numerical algorithm was intentionally changed. Baseline public headers, implementation sources, tests, module snapshots, and catalogs were preserved under `tests/` and are excluded from installation. Full library-wide provenance reconciliation and cross-product ownership review remain incomplete.
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 28 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+## Current verification
+
+- Direct API calls: **79/79**. The preserved root suite has direct calls for 52 APIs; `tests/direct_coverage_gaps.c` adds representative valid-input calls for the remaining 27. This does not establish full semantic coverage for every operation.
+- GCC 16.1.0, x86_64 UCRT, strict warnings: Debug **144/144**, Release **144/144**.
+- MSVC 19.42.34444, strict warnings: Debug **143/143**, Release **143/143**. The compiler does not support the optional `__int128` oracle.
+- ClangCL 19.1.5, strict warnings: Debug **143/143**, Release **143/143**. The Windows linker/runtime cannot resolve the compiler's `__udivti3`/`__umodti3` helpers for the optional 128-bit oracle, so CMake skips that one test.
+- Standalone Clang GNU-driver configuration: NOT RUN; this installation cannot link the Windows CRT import libraries `oldnames.lib` and `msvcrtd.lib`.
+- GCC ASan and UBSan: NOT RUN; the installed GCC reports no sanitizer runtime archive.
+- C header checks: 78 operation headers plus aggregate header compile independently; aggregate C++ inclusion/link passes.
+- Package `find_package`, `add_subdirectory`, direct selected-source C99 integration, optional example, whole-archive link and symbol scan: PASS. The archive defines 79 namespaced public functions and no unnamespaced global symbols.
+- ESP32-S3: **HW NOT VERIFIED**. Timing, isolated flash/RAM and stack are NOT MEASURED.
+
+The checks establish build and regression evidence, not exhaustive mathematical correctness. Contract-by-contract independent oracle review, complete cross-library integration, sanitizer execution, and hardware validation remain open. Overall status: **PARTIAL**.

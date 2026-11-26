@@ -3,43 +3,44 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   host:
-    name: ${{ matrix.compiler }} / ${{ matrix.configuration }}
-    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.toolchain }} ${{ matrix.mode }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, compiler: gcc, configuration: Debug }
-          - { os: ubuntu-latest, compiler: gcc, configuration: Release }
-          - { os: ubuntu-latest, compiler: clang, configuration: Debug }
-          - { os: ubuntu-latest, compiler: clang, configuration: Release }
-          - { os: windows-latest, compiler: msvc, configuration: Debug }
-          - { os: windows-latest, compiler: msvc, configuration: Release }
-          - { os: ubuntu-latest, compiler: gcc-asan, configuration: Debug }
-          - { os: ubuntu-latest, compiler: gcc-ubsan, configuration: Debug }
+          - { os: ubuntu-latest, toolchain: gcc, mode: Debug }
+          - { os: ubuntu-latest, toolchain: gcc, mode: Release }
+          - { os: ubuntu-latest, toolchain: clang, mode: Debug }
+          - { os: ubuntu-latest, toolchain: clang, mode: Release }
+          - { os: windows-latest, toolchain: msvc, mode: Debug }
+          - { os: windows-latest, toolchain: msvc, mode: Release }
+          - { os: ubuntu-latest, toolchain: gcc-asan, mode: Debug }
+          - { os: ubuntu-latest, toolchain: gcc-ubsan, mode: Debug }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Configure (GCC/Clang)
-        if: runner.os != 'Windows'
+      - name: Configure GCC or Clang
+        if: runner.os == 'Linux'
         shell: bash
         run: |
-          compiler="${{ matrix.compiler }}"
-          flags=""
-          if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
-          if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
-          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
-      - name: Configure (MSVC)
+          compiler='${{ matrix.toolchain }}'
+          flags=''
+          case "$compiler" in
+            gcc-asan) compiler=gcc; flags='-fsanitize=address -fno-omit-frame-pointer' ;;
+            gcc-ubsan) compiler=gcc; flags='-fsanitize=undefined -fno-sanitize-recover=all' ;;
+          esac
+          cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER="$compiler" \
+            -DCMAKE_BUILD_TYPE='${{ matrix.mode }}' -DSIGNOVA_BUILD_TESTS=ON \
+            -DSIGNOVA_STRICT_WARNINGS=ON -DCMAKE_C_FLAGS="$flags" \
+            -DCMAKE_EXE_LINKER_FLAGS="$flags"
+      - name: Configure MSVC
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON
+        run: cmake -S . -B build -A x64 -DSIGNOVA_BUILD_TESTS=ON -DSIGNOVA_STRICT_WARNINGS=ON
       - name: Build
-        run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
-      - name: Compile preserved module implementations
-        run: cmake --build build --config ${{ matrix.configuration }} --target signova_module_sources --parallel 2
-      - name: Run tests
-        run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
+        run: cmake --build build --config ${{ matrix.mode }} --parallel 2
+      - name: Test
+        run: ctest --test-dir build -C ${{ matrix.mode }} --output-on-failure

@@ -45,9 +45,8 @@ For direct source integration, include the operation header under `include/signo
 
 ## Compatibility and validation
 
-Signova exposes 79 callable C APIs in namespaced public headers. The public API uses `signova_` function/type names and `SIGNOVA_` guards. The implementation targets strict C99. Release test checks are explicitly kept active.
+Signova provides 79 callable C99 APIs under its library namespace. Release checks remain active. GCC 16.1.0 strict Debug and Release passed 144/144 tests each. MSVC 19.42 and ClangCL 19.1.5 passed 143/143 each; one optional wide-integer test is unavailable in those configurations. ASan and UBSan: NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-operation cycles and isolated memory: NOT MEASURED.
 
-Validation of this source revision is in progress. Current GCC 16.1.0 Debug and Release host suites each pass 144/144 registered checks. ESP32-S3 hardware validation is **HW NOT VERIFIED**. Per-operation cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
 
 ## Documentation
 

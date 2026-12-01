@@ -14,9 +14,9 @@ int main(void)
     int32_t i32 = 0;
     int64_t i64 = 0;
     uint8_t u8 = 0u;
-    CHECK(signova_ac_dc_offset_q15_experiment(ac_samples, 2u, &i32));
-    CHECK(signova_ac_form_factor_q_experiment(ac_samples, 2u, &q16));
-    CHECK(signova_ac_peak_q15_experiment(ac_samples, 2u, &u32));
+    CHECK(signova_ac_dc_offset_q15(ac_samples, 2u, &i32));
+    CHECK(signova_ac_form_factor_q(ac_samples, 2u, &q16));
+    CHECK(signova_ac_peak_q15(ac_samples, 2u, &u32));
     CHECK(signova_amplitude_modulation_depth_q16_16(1u, 2u, &u32));
     CHECK(signova_dds_freq_to_step_u32(1u, 8u, &u32));
     CHECK(signova_dds_step_to_freq_q(1u, 8u, &u32));

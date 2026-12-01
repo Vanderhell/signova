@@ -2,7 +2,7 @@
 #include <limits.h>
 #include <stddef.h>
 
-bool signova_pcm_clip_detect_i32_experiment(const int32_t *samples, uint32_t count,
+bool signova_pcm_clip_detect_i32(const int32_t *samples, uint32_t count,
                                        bool *rail_hit)
 {
     uint32_t i;

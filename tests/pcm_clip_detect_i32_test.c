@@ -17,13 +17,13 @@ int main(void)
         }
         if (scanf("%u", &expected) != 1 || expected > 1u) return 3;
         output = !((expected != 0u));
-        if (!signova_pcm_clip_detect_i32_experiment(samples, count, &output) ||
+        if (!signova_pcm_clip_detect_i32(samples, count, &output) ||
             output != (expected != 0u)) return 4;
     }
     output = true;
-    if (signova_pcm_clip_detect_i32_experiment(NULL, 1u, &output) || !output) return 5;
-    if (signova_pcm_clip_detect_i32_experiment(samples, 0u, &output) || !output) return 6;
-    if (signova_pcm_clip_detect_i32_experiment(samples, 1u, NULL)) return 7;
+    if (signova_pcm_clip_detect_i32(NULL, 1u, &output) || !output) return 5;
+    if (signova_pcm_clip_detect_i32(samples, 0u, &output) || !output) return 6;
+    if (signova_pcm_clip_detect_i32(samples, 1u, NULL)) return 7;
     puts("PASS: signed PCM rail detection and atomic invalid inputs");
     return 0;
 }

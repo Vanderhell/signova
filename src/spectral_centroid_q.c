@@ -1,6 +1,6 @@
 #include <signova/signova_spectral_centroid_q.h>
 #include <stddef.h>
-bool signova_experiment_spectral_centroid_q(const uint32_t *weights,uint32_t count,uint32_t *centroid_bin_q16)
+bool signova_spectral_centroid_q(const uint32_t *weights,uint32_t count,uint32_t *centroid_bin_q16)
 {
     uint64_t total=0u,weighted=0u,whole,remainder,scaled,frac,frac_remainder,twice;uint32_t i;
     if(weights==NULL||centroid_bin_q16==NULL||count==0u||count>256u)return false;

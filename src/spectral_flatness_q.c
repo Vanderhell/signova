@@ -48,7 +48,7 @@ static uint32_t exp2_q16(int64_t x)
     return scaled > 65536u ? 65536u : (uint32_t)scaled;
 }
 
-bool signova_experiment_spectral_flatness_q(const uint32_t *weights, uint32_t count, uint32_t *flatness_q16)
+bool signova_spectral_flatness_q(const uint32_t *weights, uint32_t count, uint32_t *flatness_q16)
 {
     uint64_t total = 0u;
     int64_t sum_log = 0, flat_log;

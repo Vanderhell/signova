@@ -7,7 +7,7 @@ extern "C" {
 
 #include <stdbool.h>
 #include <stdint.h>
-bool signova_experiment_thd_estimate_q(const uint16_t *powers, uint32_t count, uint32_t *thd_q16);
+bool signova_thd_estimate_q(const uint16_t *powers, uint32_t count, uint32_t *thd_q16);
 
 #ifdef __cplusplus
 }

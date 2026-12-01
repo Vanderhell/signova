@@ -27,7 +27,7 @@ static int32_t atan2_turns_q31(int64_t y, int64_t x)
     }
     return (int32_t)z;
 }
-bool signova_experiment_goertzel_phase_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint32_t *phase_q0_32)
+bool signova_goertzel_phase_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint32_t *phase_q0_32)
 {
     int64_t s1=0,s2=0,prod,s0,sn,re,im; uint64_t sin_sq; uint32_t sin_q15; int32_t phase_signed; uint32_t i;
     if(samples==NULL || phase_q0_32==NULL || count==0u || count>16u || coeff_q14 < -32768 || coeff_q14 > 32768) return false;

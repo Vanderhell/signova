@@ -7,7 +7,7 @@ extern "C" {
 
 #include <stdbool.h>
 #include <stdint.h>
-bool signova_experiment_twiddle_q(uint32_t phase_q0_32, int32_t *cos_q15, int32_t *sin_q15);
+bool signova_twiddle_q(uint32_t phase_q0_32, int32_t *cos_q15, int32_t *sin_q15);
 
 #ifdef __cplusplus
 }

@@ -40,3 +40,11 @@ ctest --test-dir build --output-on-failure
 ```
 
 Use a separate build directory for Release. `SIGNOVA_BUILD_INT128_REFERENCE_TESTS` controls the optional wide arithmetic oracle when the selected compiler/runtime can compile and link it.
+
+## Product API naming migration
+
+Historical research-state suffixes were removed from the validated signal-processing API names and the three corresponding header filenames. Public FFT value types and their references use the `signova_` namespace without research labels. Production function bodies were preserved. Current revision host checks are being run after this rename.
+
+### Current product naming revision
+
+MSVC 19.42.34444.0, Visual Studio 2022 x64, strict warnings passed **143/143 CTest in Debug** and **143/143 in Release** after the API and value-type rename. One optional `__int128` oracle was skipped because MSVC does not provide that extension. All standalone public headers and the aggregate C++ header check compiled.

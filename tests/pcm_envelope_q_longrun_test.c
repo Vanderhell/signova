@@ -9,18 +9,18 @@ int main(void)
     unsigned i;
     for (i = 0u; i < 1000000u; ++i) {
         previous = state;
-        if (!signova_pcm_envelope_q_experiment(INT32_MIN, 1u, 1u, &state)) return 1;
+        if (!signova_pcm_envelope_q(INT32_MIN, 1u, 1u, &state)) return 1;
         if (state < previous || state > UINT32_C(2147483648)) return 2;
     }
     if (UINT32_C(2147483648) - state > 32768u) return 5;
     previous = state;
     for (i = 0u; i < 1000u; ++i) {
-        if (!signova_pcm_envelope_q_experiment(INT32_MIN, 1u, 1u, &state)) return 6;
+        if (!signova_pcm_envelope_q(INT32_MIN, 1u, 1u, &state)) return 6;
     }
     if (state != previous) return 7;
     for (i = 0u; i < 1000000u; ++i) {
         previous = state;
-        if (!signova_pcm_envelope_q_experiment(0, 1u, 1u, &state)) return 3;
+        if (!signova_pcm_envelope_q(0, 1u, 1u, &state)) return 3;
         if (state > previous) return 4;
     }
     if (state > 32768u) return 8;

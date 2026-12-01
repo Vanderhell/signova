@@ -9,4 +9,4 @@ Signova groups low-level signal work into practical API families:
 - **Spectral analysis:** DFT, Goertzel, FFT sizing/butterfly helpers, spectrum peak, centroid, flatness, rolloff, and THD estimates.
 - **Windows and transforms:** Bartlett and coherent-gain calculations, phase twiddles, and amplitude scaling.
 
-Use the per-operation headers and [API reference](API_REFERENCE.md) for units, valid ranges, return values, and failure behavior. Several operations preserve experimental naming in their public identifiers; consult their contracts before treating them as generally validated.
+Use the per-operation headers and [API reference](API_REFERENCE.md) for units, valid ranges, return values, and failure behavior. Each public operation uses the Signova namespace; consult its API contract for its supported ranges and fixed-point representation.

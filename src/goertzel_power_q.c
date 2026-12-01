@@ -1,6 +1,6 @@
 #include <signova/signova_goertzel_power_q.h>
 #include <stddef.h>
-bool signova_experiment_goertzel_power_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint64_t *power_q30)
+bool signova_goertzel_power_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint64_t *power_q30)
 {
     int64_t s1=0, s2=0;
     uint32_t i;

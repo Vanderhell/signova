@@ -1,4 +1,4 @@
-#include <signova/signova_ac_form_factor_q_experiment.h>
+#include <signova/signova_ac_form_factor_q.h>
 
 static uint32_t isqrt_u64(uint64_t value)
 {
@@ -17,7 +17,7 @@ static uint32_t isqrt_u64(uint64_t value)
     return (uint32_t)root;
 }
 
-bool signova_ac_form_factor_q_experiment(const int16_t *samples, uint16_t count,
+bool signova_ac_form_factor_q(const int16_t *samples, uint16_t count,
                                     uint32_t *out_q16)
 {
     int64_t sum = 0;

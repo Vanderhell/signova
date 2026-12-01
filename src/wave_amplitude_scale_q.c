@@ -2,7 +2,7 @@
 #include <limits.h>
 #include <stddef.h>
 
-bool signova_experiment_wave_amplitude_scale_q(int32_t sample,
+bool signova_wave_amplitude_scale_q(int32_t sample,
                                           int32_t gain_q16_16,
                                           int32_t *scaled_sample)
 {

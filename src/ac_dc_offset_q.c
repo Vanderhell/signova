@@ -1,8 +1,8 @@
-#include <signova/signova_ac_dc_offset_q15_experiment.h>
+#include <signova/signova_ac_dc_offset_q15.h>
 
 #include <stddef.h>
 
-bool signova_ac_dc_offset_q15_experiment(const int16_t *samples, uint16_t count,
+bool signova_ac_dc_offset_q15(const int16_t *samples, uint16_t count,
                                     int32_t *offset_q15)
 {
     int64_t sum = 0;

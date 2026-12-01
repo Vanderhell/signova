@@ -1,7 +1,7 @@
 #include <signova/signova_spectral_rolloff_q.h>
 #include <stddef.h>
 
-bool signova_experiment_spectral_rolloff_q(const uint32_t *weights, uint32_t count, uint32_t threshold_q16, uint32_t *rolloff_bin)
+bool signova_spectral_rolloff_q(const uint32_t *weights, uint32_t count, uint32_t threshold_q16, uint32_t *rolloff_bin)
 {
     uint64_t total = 0u, cumulative = 0u, target;
     uint32_t i;

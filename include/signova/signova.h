@@ -1,9 +1,9 @@
 #ifndef SIGNOVA_SIGNOVA_H
 #define SIGNOVA_SIGNOVA_H
 
-#include <signova/signova_ac_dc_offset_q15_experiment.h>
-#include <signova/signova_ac_form_factor_q_experiment.h>
-#include <signova/signova_ac_peak_q15_experiment.h>
+#include <signova/signova_ac_dc_offset_q15.h>
+#include <signova/signova_ac_form_factor_q.h>
+#include <signova/signova_ac_peak_q15.h>
 #include <signova/signova_amplitude_modulation_depth_q16_16.h>
 #include <signova/signova_boxcar_filter_i32.h>
 #include <signova/signova_chirp_linear_step_q.h>

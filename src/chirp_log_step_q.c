@@ -1,7 +1,7 @@
 #include <signova/signova_chirp_log_step_q.h>
 #include <stddef.h>
 
-bool signova_experiment_chirp_log_step_q(uint32_t *phase_q0_32,
+bool signova_chirp_log_step_q(uint32_t *phase_q0_32,
                                     uint32_t *tuning_word_q0_32,
                                     uint32_t multiplier_q1_31)
 {

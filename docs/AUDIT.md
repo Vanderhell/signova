@@ -20,3 +20,9 @@ The public function bodies were migrated by namespace and include-path substitut
 - ESP32-S3: **HW NOT VERIFIED**. Timing, isolated flash/RAM and stack are NOT MEASURED.
 
 The checks establish build and regression evidence, not exhaustive mathematical correctness. Contract-by-contract independent oracle review, complete cross-library integration, sanitizer execution, and hardware validation remain open. Overall status: **PARTIAL**.
+
+## Product API naming migration
+
+Research-state suffixes were removed from the public signal-processing API symbols and affected headers, and the FFT value types were renamed consistently. Source algorithms were not changed.
+
+- Current API naming revision: MSVC 19.42.34444.0 strict Debug/Release, **143/143 CTest PASS** in each configuration; one optional `__int128` test not run on MSVC.

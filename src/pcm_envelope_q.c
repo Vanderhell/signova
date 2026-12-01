@@ -1,7 +1,7 @@
 #include <signova/signova_pcm_envelope_q.h>
 #include <stddef.h>
 
-bool signova_pcm_envelope_q_experiment(int32_t sample, uint32_t attack_alpha_q16,
+bool signova_pcm_envelope_q(int32_t sample, uint32_t attack_alpha_q16,
                                   uint32_t release_alpha_q16,
                                   uint32_t *envelope)
 {

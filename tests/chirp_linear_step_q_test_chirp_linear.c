@@ -8,7 +8,7 @@ int main(void)
     const int32_t slope=-(INT32_C(1)<<20)+3;
     const uint32_t triangular=500000u*999999u;
     for(uint32_t n=0;n<1000000u;++n)
-        assert(signova_experiment_chirp_linear_step_q(&phase,&tuning,slope));
+        assert(signova_chirp_linear_step_q(&phase,&tuning,slope));
     assert(phase==initial_phase+UINT32_C(1000000)*initial_tuning+
                    (uint32_t)slope*triangular);
     assert(tuning==initial_tuning+(uint32_t)slope*UINT32_C(1000000));

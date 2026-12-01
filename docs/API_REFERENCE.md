@@ -4,35 +4,35 @@ Signova exposes **79 callable C functions** across 78 operation headers. The agg
 
 The signature lines and any adjacent contract comments are transcribed from the public headers. Short purpose summaries may restate the operation name and representation; they do not add guarantees. Where a header does not specify a range, rounding rule, aliasing rule, or failure guarantee, no additional guarantee is implied. Several mathematical contracts still need a complete independent review; see [Audit](AUDIT.md).
 
-## `signova_ac_dc_offset_q15_experiment`
+## `signova_ac_dc_offset_q15`
 
-Header: `<signova/signova_ac_dc_offset_q15_experiment.h>`
-
-```c
-bool signova_ac_dc_offset_q15_experiment(const int16_t *samples, uint16_t count, int32_t *offset_q15);
-```
-
-Operation: ac dc offset Q15 experiment. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
-
-## `signova_ac_form_factor_q_experiment`
-
-Header: `<signova/signova_ac_form_factor_q_experiment.h>`
+Header: `<signova/signova_ac_dc_offset_q15.h>`
 
 ```c
-bool signova_ac_form_factor_q_experiment(const int16_t *samples, uint16_t count, uint32_t *out_q16);
+bool signova_ac_dc_offset_q15(const int16_t *samples, uint16_t count, int32_t *offset_q15);
 ```
 
-Operation: ac form factor q experiment. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes the mean signed offset of a bounded Q15 sample window. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_ac_peak_q15_experiment`
+## `signova_ac_form_factor_q`
 
-Header: `<signova/signova_ac_peak_q15_experiment.h>`
+Header: `<signova/signova_ac_form_factor_q.h>`
 
 ```c
-bool signova_ac_peak_q15_experiment(const int16_t *samples, uint16_t count, uint32_t *peak_q15);
+bool signova_ac_form_factor_q(const int16_t *samples, uint16_t count, uint32_t *out_q16);
 ```
 
-Operation: ac peak Q15 experiment. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes the ratio of RMS magnitude to mean absolute magnitude in Q16 output. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+
+## `signova_ac_peak_q15`
+
+Header: `<signova/signova_ac_peak_q15.h>`
+
+```c
+bool signova_ac_peak_q15(const int16_t *samples, uint16_t count, uint32_t *peak_q15);
+```
+
+Operation: Finds the maximum absolute sample magnitude in a signed PCM16 window. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_amplitude_modulation_depth_q16_16`
 
@@ -54,25 +54,25 @@ bool signova_boxcar_filter_i32(const int32_t *samples, uint8_t count, int32_t *o
 
 Operation: boxcar filter I32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_chirp_linear_step_q`
+## `signova_chirp_linear_step_q`
 
 Header: `<signova/signova_chirp_linear_step_q.h>`
 
 ```c
-bool signova_experiment_chirp_linear_step_q(uint32_t *phase_q0_32, uint32_t *tuning_word_q0_32, int32_t slope_word_per_sample);
+bool signova_chirp_linear_step_q(uint32_t *phase_q0_32, uint32_t *tuning_word_q0_32, int32_t slope_word_per_sample);
 ```
 
-Operation: experiment chirp linear step q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Advances a phase accumulator and tuning word for a linear-frequency chirp. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_chirp_log_step_q`
+## `signova_chirp_log_step_q`
 
 Header: `<signova/signova_chirp_log_step_q.h>`
 
 ```c
-bool signova_experiment_chirp_log_step_q(uint32_t *phase_q0_32, uint32_t *tuning_word_q0_32, uint32_t multiplier_q1_31);
+bool signova_chirp_log_step_q(uint32_t *phase_q0_32, uint32_t *tuning_word_q0_32, uint32_t multiplier_q1_31);
 ```
 
-Operation: experiment chirp log step q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Advances a phase accumulator and tuning word for a multiplicative-frequency chirp. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_dds_freq_to_step_u32`
 
@@ -114,15 +114,15 @@ int32_t signova_decay_step_i32(int32_t value, uint32_t decay_per_update);
 
 Operation: decay step I32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_dft_bin_q`
+## `signova_dft_bin_q`
 
 Header: `<signova/signova_dft_bin_q.h>`
 
 ```c
-bool signova_experiment_dft_bin_q(const int16_t *samples, const int32_t *cos_q15, const int32_t *sin_q15, uint32_t count, int64_t *real_q30, int64_t *imag_q30);
+bool signova_dft_bin_q(const int16_t *samples, const int32_t *cos_q15, const int32_t *sin_q15, uint32_t count, int64_t *real_q30, int64_t *imag_q30);
 ```
 
-Operation: experiment dft bin q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes one DFT bin from sample and Q15 sine/cosine tables. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_dither_round_i32`
 
@@ -184,15 +184,15 @@ bool signova_fft_bitrev_pairs_u32(uint32_t size, uint32_t *pair_count);
 
 Operation: fft bitrev pairs U32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_fft_butterfly_q`
+## `signova_fft_butterfly_q`
 
 Header: `<signova/signova_fft_butterfly_q.h>`
 
 ```c
-bool signova_experiment_fft_butterfly_q(const signova_experiment_complex_q15 *a, const signova_experiment_complex_q15 *b, const signova_experiment_twiddle_q15 *w, signova_experiment_complex_wide_q15 *out_a, signova_experiment_complex_wide_q15 *out_b);
+bool signova_fft_butterfly_q(const signova_complex_q15 *a, const signova_complex_q15 *b, const signova_twiddle_q15 *w, signova_complex_wide_q15 *out_a, signova_complex_wide_q15 *out_b);
 ```
 
-Operation: experiment fft butterfly q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes one fixed-point complex FFT butterfly using caller-provided twiddle data. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_fft_hz_bin_q`
 
@@ -294,45 +294,45 @@ bool signova_frequency_bin_error_q(uint32_t frequency_hz, uint32_t sample_rate_h
 
 Operation: frequency bin error q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_goertzel_mag_q`
+## `signova_goertzel_mag_q`
 
 Header: `<signova/signova_goertzel_mag_q.h>`
 
 ```c
-bool signova_experiment_goertzel_mag_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint32_t *magnitude_q15);
+bool signova_goertzel_mag_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint32_t *magnitude_q15);
 ```
 
-Operation: experiment goertzel mag q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes the magnitude estimate for one Goertzel frequency bin. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_goertzel_phase_q`
+## `signova_goertzel_phase_q`
 
 Header: `<signova/signova_goertzel_phase_q.h>`
 
 ```c
-bool signova_experiment_goertzel_phase_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint32_t *phase_q0_32);
+bool signova_goertzel_phase_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint32_t *phase_q0_32);
 ```
 
-Operation: experiment goertzel phase q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes the phase estimate for one Goertzel frequency bin. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_goertzel_power_q`
+## `signova_goertzel_power_q`
 
 Header: `<signova/signova_goertzel_power_q.h>`
 
 ```c
-bool signova_experiment_goertzel_power_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint64_t *power_q30);
+bool signova_goertzel_power_q(const int16_t *samples, uint32_t count, int32_t coeff_q14, uint64_t *power_q30);
 ```
 
-Operation: experiment goertzel power q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes the power estimate for one Goertzel frequency bin. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_hz_from_frequency_bin_q`
+## `signova_hz_from_frequency_bin_q`
 
 Header: `<signova/signova_hz_from_frequency_bin_q.h>`
 
 ```c
-bool signova_experiment_hz_from_frequency_bin_q(uint32_t bin,uint32_t sample_rate_hz,uint32_t transform_length,uint64_t *frequency_hz_q16);
+bool signova_hz_from_frequency_bin_q(uint32_t bin,uint32_t sample_rate_hz,uint32_t transform_length,uint64_t *frequency_hz_q16);
 ```
 
-Operation: experiment hz from frequency bin q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Converts a discrete frequency-bin index to Q16.16 hertz. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_iir_biquad_nyquist_q`
 
@@ -394,25 +394,25 @@ bool signova_nco_frequency_word_u32(uint32_t frequency_hz,uint32_t sample_rate_h
 
 Operation: nco frequency word U32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_pcm_clip_detect_i32_experiment`
+## `signova_pcm_clip_detect_i32`
 
 Header: `<signova/signova_pcm_clip_detect_i32.h>`
 
 ```c
-bool signova_pcm_clip_detect_i32_experiment(const int32_t *samples, uint32_t count, bool *rail_hit);
+bool signova_pcm_clip_detect_i32(const int32_t *samples, uint32_t count, bool *rail_hit);
 ```
 
-Operation: pcm clip detect I32 experiment. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Detects clipped samples in a signed 32-bit PCM window. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_pcm_envelope_q_experiment`
+## `signova_pcm_envelope_q`
 
 Header: `<signova/signova_pcm_envelope_q.h>`
 
 ```c
-bool signova_pcm_envelope_q_experiment(int32_t sample, uint32_t attack_alpha_q16, uint32_t release_alpha_q16, uint32_t *envelope);
+bool signova_pcm_envelope_q(int32_t sample, uint32_t attack_alpha_q16, uint32_t release_alpha_q16, uint32_t *envelope);
 ```
 
-Operation: pcm envelope q experiment. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Updates a fixed-point signal envelope using attack and release coefficients. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_pcm_peak_to_peak_i32`
 
@@ -654,35 +654,35 @@ bool signova_signal_saturation_ratio_q(const int32_t *samples,uint32_t count,uin
 
 Operation: signal saturation ratio q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_spectral_centroid_q`
+## `signova_spectral_centroid_q`
 
 Header: `<signova/signova_spectral_centroid_q.h>`
 
 ```c
-bool signova_experiment_spectral_centroid_q(const uint32_t *weights,uint32_t count,uint32_t *centroid_bin_q16);
+bool signova_spectral_centroid_q(const uint32_t *weights,uint32_t count,uint32_t *centroid_bin_q16);
 ```
 
-Operation: experiment spectral centroid q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes the weighted spectral centroid in Q16.16 bin units. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_spectral_flatness_q`
+## `signova_spectral_flatness_q`
 
 Header: `<signova/signova_spectral_flatness_q.h>`
 
 ```c
-bool signova_experiment_spectral_flatness_q(const uint32_t *weights, uint32_t count, uint32_t *flatness_q16);
+bool signova_spectral_flatness_q(const uint32_t *weights, uint32_t count, uint32_t *flatness_q16);
 ```
 
-Operation: experiment spectral flatness q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Computes a fixed-point spectral flatness measure. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_spectral_rolloff_q`
+## `signova_spectral_rolloff_q`
 
 Header: `<signova/signova_spectral_rolloff_q.h>`
 
 ```c
-bool signova_experiment_spectral_rolloff_q(const uint32_t *weights, uint32_t count, uint32_t threshold_q16, uint32_t *rolloff_bin);
+bool signova_spectral_rolloff_q(const uint32_t *weights, uint32_t count, uint32_t threshold_q16, uint32_t *rolloff_bin);
 ```
 
-Operation: experiment spectral rolloff q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Finds the bin containing the requested cumulative spectral-energy fraction. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_spectrum_peak_bin_u32`
 
@@ -694,25 +694,25 @@ bool signova_spectrum_peak_bin_u32(const uint32_t *bins, uint32_t count, uint32_
 
 Operation: spectrum peak bin U32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_thd_estimate_q`
+## `signova_thd_estimate_q`
 
 Header: `<signova/signova_thd_estimate_q.h>`
 
 ```c
-bool signova_experiment_thd_estimate_q(const uint16_t *powers, uint32_t count, uint32_t *thd_q16);
+bool signova_thd_estimate_q(const uint16_t *powers, uint32_t count, uint32_t *thd_q16);
 ```
 
-Operation: experiment thd estimate q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Estimates total harmonic distortion from fundamental and harmonic powers. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_twiddle_q`
+## `signova_twiddle_q`
 
 Header: `<signova/signova_twiddle_q.h>`
 
 ```c
-bool signova_experiment_twiddle_q(uint32_t phase_q0_32, int32_t *cos_q15, int32_t *sin_q15);
+bool signova_twiddle_q(uint32_t phase_q0_32, int32_t *cos_q15, int32_t *sin_q15);
 ```
 
-Operation: experiment twiddle q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Produces Q15 cosine and sine values for a Q0.32 turn phase. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_valley_prominence_i32`
 
@@ -754,15 +754,15 @@ bool signova_vibration_crest_q(const int16_t *samples, uint16_t count, uint32_t 
 
 Operation: vibration crest q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-## `signova_experiment_wave_amplitude_scale_q`
+## `signova_wave_amplitude_scale_q`
 
 Header: `<signova/signova_wave_amplitude_scale_q.h>`
 
 ```c
-bool signova_experiment_wave_amplitude_scale_q(int32_t sample, int32_t gain_q16_16, int32_t *scaled_sample);
+bool signova_wave_amplitude_scale_q(int32_t sample, int32_t gain_q16_16, int32_t *scaled_sample);
 ```
 
-Operation: experiment wave amplitude scale q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: Scales a signed sample by a fixed-point amplitude factor. Input/output units and representation are indicated by the parameter names and integer-width suffixes. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
 ## `signova_window_bartlett_q`
 

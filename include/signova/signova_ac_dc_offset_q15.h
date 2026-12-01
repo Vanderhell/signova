@@ -14,7 +14,7 @@ extern "C" {
  * rounded to nearest-even raw Q15 code. Count must be 1..256.
  * Invalid pointers/count return false and preserve *offset_q15.
  */
-bool signova_ac_dc_offset_q15_experiment(const int16_t *samples, uint16_t count,
+bool signova_ac_dc_offset_q15(const int16_t *samples, uint16_t count,
                                     int32_t *offset_q15);
 
 

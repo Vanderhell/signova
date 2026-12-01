@@ -1,5 +1,5 @@
-#ifndef SIGNOVA_SIGNOVA_AC_PEAK_Q15_EXPERIMENT_H
-#define SIGNOVA_SIGNOVA_AC_PEAK_Q15_EXPERIMENT_H
+#ifndef SIGNOVA_AC_PEAK_Q15_H
+#define SIGNOVA_AC_PEAK_Q15_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,4 +23,4 @@ bool signova_ac_peak_q15(const int16_t *samples, uint16_t count,
 }
 #endif
 
-#endif /* SIGNOVA_SIGNOVA_AC_PEAK_Q15_EXPERIMENT_H */
+#endif /* SIGNOVA_AC_PEAK_Q15_H */

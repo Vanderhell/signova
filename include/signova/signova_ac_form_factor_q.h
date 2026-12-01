@@ -1,5 +1,5 @@
-#ifndef SIGNOVA_SIGNOVA_AC_FORM_FACTOR_Q_EXPERIMENT_H
-#define SIGNOVA_SIGNOVA_AC_FORM_FACTOR_Q_EXPERIMENT_H
+#ifndef SIGNOVA_AC_FORM_FACTOR_Q_H
+#define SIGNOVA_AC_FORM_FACTOR_Q_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,4 +14,4 @@ bool signova_ac_form_factor_q(const int16_t *samples, uint16_t count,
 }
 #endif
 
-#endif /* SIGNOVA_SIGNOVA_AC_FORM_FACTOR_Q_EXPERIMENT_H */
+#endif /* SIGNOVA_AC_FORM_FACTOR_Q_H */

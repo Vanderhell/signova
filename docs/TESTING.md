@@ -21,3 +21,5 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain
 The suite directly calls all 79 public APIs. It includes per-header C compilation and aggregate C++ inclusion/link checks. Optional wide-integer tests are included when the compiler and runtime support them.
 
 ASan and UBSan: NOT RUN. ESP32-S3 API-level validation: HW NOT VERIFIED. Per-API cycles and isolated flash, static RAM, and stack: NOT MEASURED. Passing these finite suites is not exhaustive proof.
+
+The Goertzel phase regression test includes `{-3, 2}` with coefficient `32767`: this nonzero input must succeed with Q0.32 phase `0xC0000000`. It guards against truncating the fractional imaginary component to zero before phase evaluation.

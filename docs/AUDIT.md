@@ -15,3 +15,7 @@ The test sources contain direct calls for all 79 public functions. Direct-call c
 ## Remaining limits
 
 ASan and UBSan: NOT RUN. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-operation timing and isolated flash, static RAM, and stack: NOT MEASURED. Contract-by-contract numerical review remains in progress.
+
+## Reproduced migration defect
+
+`signova_goertzel_phase_q` preserves the fractional Q15 imaginary component until `atan2` evaluates the phase. The preserved source implementation divided that component by 32768 first. With `samples = {-3, 2}`, `count = 2`, and `coeff_q14 = 32767`, that truncation produces `(re, im) = (0, 0)` and incorrectly returns failure for a nonzero signal. The independently calculated phase is exactly three quarters of a turn (`0xC0000000` in Q0.32). The product implementation returns that value. A permanent direct regression test now covers this input. This is a confirmed defect in the preserved implementation, not evidence that all other imported behavior has been revalidated.

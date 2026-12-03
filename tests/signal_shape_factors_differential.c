@@ -1,5 +1,6 @@
 #include <signova/signova_signal_form_factor_q.h>
 #include <signova/signova_signal_impulse_factor_q.h>
+#include <signova/signova_signal_clearance_factor_q.h>
 
 #include <math.h>
 #include <stdint.h>
@@ -46,6 +47,25 @@ static uint32_t form_reference(const int16_t *samples, uint16_t count)
     return (uint32_t)floorl(scaled);
 }
 
+static uint32_t clearance_reference(const int16_t *samples, uint16_t count)
+{
+    uint64_t root_sum = 0u;
+    uint32_t peak = 0u;
+    uint16_t i;
+    uint64_t mean_root;
+    uint64_t denominator;
+    for (i = 0u; i < count; ++i) {
+        const int32_t x = samples[i];
+        const uint32_t mag = (uint32_t)(x < 0 ? -x : x);
+        const uint64_t root = (uint64_t)floorl(sqrtl((long double)mag) * 65536.0L);
+        if (mag > peak) peak = mag;
+        root_sum += root;
+    }
+    mean_root = root_sum / count;
+    denominator = mean_root * mean_root;
+    return (uint32_t)(((uint64_t)peak << 48) / denominator);
+}
+
 int main(void)
 {
     int16_t samples[256];
@@ -61,10 +81,16 @@ int main(void)
     CHECK(form_out == 0u);
     CHECK(!signova_signal_impulse_factor_q(zeros, 3u, &impulse_out));
     CHECK(impulse_out == 0u);
+    CHECK(!signova_signal_clearance_factor_q(NULL, 1u, &form_out));
+    CHECK(form_out == 0u);
+    CHECK(!signova_signal_clearance_factor_q(zeros, 3u, &form_out));
+    CHECK(form_out == 0u);
     CHECK(!signova_signal_form_factor_q(samples, 0u, &form_out));
     CHECK(!signova_signal_form_factor_q(samples, 257u, &form_out));
     CHECK(!signova_signal_impulse_factor_q(samples, 0u, &impulse_out));
     CHECK(!signova_signal_impulse_factor_q(samples, 257u, &impulse_out));
+    CHECK(!signova_signal_clearance_factor_q(samples, 0u, &form_out));
+    CHECK(!signova_signal_clearance_factor_q(samples, 65u, &form_out));
 
     for (iteration = 0u; iteration < 100000u; ++iteration) {
         const uint16_t count = (uint16_t)(1u + next_u32() % 256u);
@@ -87,6 +113,19 @@ int main(void)
         }
     }
 
+    for (iteration = 0u; iteration < 100000u; ++iteration) {
+        const uint16_t count = (uint16_t)(1u + next_u32() % 64u);
+        uint16_t i;
+        uint64_t sum_abs = 0u;
+        for (i = 0u; i < count; ++i) {
+            samples[i] = (int16_t)(uint16_t)next_u32();
+            sum_abs += samples[i] < 0 ? (uint32_t)(-(int32_t)samples[i]) : (uint32_t)samples[i];
+        }
+        if (sum_abs == 0u) samples[0] = 1;
+        CHECK(signova_signal_clearance_factor_q(samples, count, &form_out));
+        CHECK(form_out == clearance_reference(samples, count));
+    }
+
     {
         const int16_t extreme[2] = { INT16_MIN, INT16_MAX };
         CHECK(signova_signal_impulse_factor_q(extreme, 2u, &impulse_out));
@@ -97,6 +136,8 @@ int main(void)
             const uint32_t delta = form_out > ref ? form_out - ref : ref - form_out;
             CHECK(delta <= 1u);
         }
+        CHECK(signova_signal_clearance_factor_q(extreme, 2u, &form_out));
+        CHECK(form_out == clearance_reference(extreme, 2u));
     }
     return 0;
 }

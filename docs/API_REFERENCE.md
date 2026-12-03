@@ -284,7 +284,7 @@ Header: `<signova/signova_first_difference_i32.h>`
 bool signova_first_difference_i32(const int32_t *samples, size_t sample_count, int32_t *differences, size_t difference_capacity);
 ```
 
-Operation: first difference I32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
+Operation: writes `differences[i] = samples[i + 1] - samples[i]` for each adjacent pair. For `sample_count < 2`, succeeds without requiring buffers or writing elements. Otherwise both buffers must be non-NULL and `difference_capacity >= sample_count - 1`; every difference must fit int32. Invalid buffers, insufficient capacity or any unrepresentable difference fail before modifying the output. Direct test: `tests/first_difference_i32_contract.c` covers signed limits, capacity/null failures and 100,000 fixed-seed blocks against widened int64 subtraction, including the telescoping-sum invariant.
 
 ## `signova_frequency_bin_error_q`
 

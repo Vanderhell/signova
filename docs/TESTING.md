@@ -14,9 +14,9 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain
 
 | Compiler | Debug | Release |
 |---|---:|---:|
-| GCC 16.1.0 | 147/147 PASS | 147/147 PASS |
-| MSVC 19.42.34444 | 146/146 PASS | 146/146 PASS |
-| ClangCL 19.1.5 | 146/146 PASS | 146/146 PASS |
+| GCC 16.1.0 | 148/148 PASS | 148/148 PASS |
+| MSVC 19.42.34444 | 147/147 PASS | 147/147 PASS |
+| ClangCL 19.1.5 | 147/147 PASS | 147/147 PASS |
 
 The suite directly calls all 79 public APIs. It includes per-header C compilation and aggregate C++ inclusion/link checks. Optional wide-integer tests are included when the compiler and runtime support them.
 
@@ -27,3 +27,5 @@ The Goertzel phase regression test includes `{-3, 2}` with coefficient `32767`: 
 `signal_shape_factors_differential.c` runs 100,000 deterministic sample blocks against independent references for the Q16.16 form, impulse, and clearance factors. The impulse reference uses widened integer sums and the documented truncating quotient; the form-factor reference computes `floor(sqrt(count * sum(x²)) * 65536 / sum(|x|))` in long double, with an observed tolerance of one Q16.16 code for the production fixed-point approximation. The clearance reference uses `sqrtl` for each magnitude and an exact widened Q16.16 quotient. Tests include zero blocks, invalid counts, null input, and `INT16_MIN`/`INT16_MAX`.
 
 `signal_offset_ac_rms_differential.c` runs 100,000 deterministic blocks for both the signed-32 arithmetic mean and signed-16 AC RMS. The mean oracle rounds the absolute widened sum to nearest-even before applying its sign; the RMS oracle computes centered variance in widened integer arithmetic, uses `sqrtl` for the initial root, and checks the exact nearest-even midpoint with integer products. Both operations include invalid-input/output-preservation cases; the tests also cover negative half-way means and `INT16_MIN`/`INT16_MAX` RMS inputs.
+
+`clip_saturation_differential.c` checks 100,000 deterministic blocks against direct endpoint counting and an independent nearest-even rational reference for the Q16.16 saturation ratio. It includes empty/null handling for the count operation, failure preservation, and an all-saturated boundary block.

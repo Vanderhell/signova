@@ -2,6 +2,7 @@
 #define SIGNOVA_INTERNAL_FIR_GAIN_DC_Q_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 /* Return the exact DC gain numerator, sum(coefficients), in signed int64.

@@ -14,12 +14,14 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain
 
 | Compiler | Debug | Release |
 |---|---:|---:|
-| GCC 16.1.0 | 144/144 PASS | 144/144 PASS |
-| MSVC 19.42.34444 | 143/143 PASS | 143/143 PASS |
-| ClangCL 19.1.5 | 143/143 PASS | 143/143 PASS |
+| GCC 16.1.0 | 146/146 PASS | 146/146 PASS |
+| MSVC 19.42.34444 | 145/145 PASS | 145/145 PASS |
+| ClangCL 19.1.5 | 145/145 PASS | 145/145 PASS |
 
 The suite directly calls all 79 public APIs. It includes per-header C compilation and aggregate C++ inclusion/link checks. Optional wide-integer tests are included when the compiler and runtime support them.
 
 ASan and UBSan: NOT RUN. ESP32-S3 API-level validation: HW NOT VERIFIED. Per-API cycles and isolated flash, static RAM, and stack: NOT MEASURED. Passing these finite suites is not exhaustive proof.
 
 The Goertzel phase regression test includes `{-3, 2}` with coefficient `32767`: this nonzero input must succeed with Q0.32 phase `0xC0000000`. It guards against truncating the fractional imaginary component to zero before phase evaluation.
+
+`signal_shape_factors_differential.c` runs 100,000 deterministic sample blocks against independent references for the Q16.16 form factor and impulse factor. The impulse reference uses widened integer sums and the documented truncating quotient; the form-factor reference computes `floor(sqrt(count * sum(x²)) * 65536 / sum(|x|))` in long double, with an observed tolerance of one Q16.16 code for the production fixed-point approximation. It also checks zero blocks, invalid counts, null input, and `INT16_MIN`/`INT16_MAX`.

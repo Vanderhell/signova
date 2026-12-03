@@ -586,6 +586,8 @@ bool signova_signal_abs_mean_i32(const int32_t *samples, uint32_t count, uint32_
 
 Operation: signal abs mean I32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
+Direct test: `tests/signal_abs_mean_differential.c` covers INT32_MIN/INT32_MAX, zero and nearest-even midpoint cases, invalid input/output preservation, and 100,000 fixed-seed full-width blocks of 1–16 samples against an independent widened absolute-sum reference. GCC, MSVC and ClangCL Debug/Release targeted CTests passed.
+
 ## `signova_signal_ac_rms_i32`
 
 Header: `<signova/signova_signal_ac_rms_i32.h>`

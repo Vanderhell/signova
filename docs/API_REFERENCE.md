@@ -264,6 +264,8 @@ bool signova_fir_normalize_dc_q(const int32_t *coefficients, uint32_t count, uin
 
 Operation: fir normalize dc q. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
+Direct tests: `tests/fir_normalize_dc_q_test_normalize.c` covers positive and negative coefficients, nearest-even ties, in-place aliasing, exact signed limits, overflow, zero sum, invalid fractional bits, null pointers, and failure preservation. `tests/fir_normalize_dc_q_differential.c` compares 200,000 fixed-seed inputs with an exact `__int128` rational oracle where supported. GCC Debug/Release ran both tests; MSVC and ClangCL Debug/Release ran the portable direct test.
+
 ## `signova_fir_sparse_count_u32`
 
 Header: `<signova/signova_fir_sparse_count_u32.h>`

@@ -14,9 +14,9 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain
 
 | Compiler | Debug | Release |
 |---|---:|---:|
-| GCC 16.1.0 | 148/148 PASS | 148/148 PASS |
-| MSVC 19.42.34444 | 147/147 PASS | 147/147 PASS |
-| ClangCL 19.1.5 | 147/147 PASS | 147/147 PASS |
+| GCC 16.1.0 | 149/149 PASS | 149/149 PASS |
+| MSVC 19.42.34444 | 148/148 PASS | 148/148 PASS |
+| ClangCL 19.1.5 | 148/148 PASS | 148/148 PASS |
 
 The suite directly calls all 79 public APIs. It includes per-header C compilation and aggregate C++ inclusion/link checks. Optional wide-integer tests are included when the compiler and runtime support them.
 
@@ -29,3 +29,5 @@ The Goertzel phase regression test includes `{-3, 2}` with coefficient `32767`: 
 `signal_offset_ac_rms_differential.c` runs 100,000 deterministic blocks for both the signed-32 arithmetic mean and signed-16 AC RMS. The mean oracle rounds the absolute widened sum to nearest-even before applying its sign; the RMS oracle computes centered variance in widened integer arithmetic, uses `sqrtl` for the initial root, and checks the exact nearest-even midpoint with integer products. Both operations include invalid-input/output-preservation cases; the tests also cover negative half-way means and `INT16_MIN`/`INT16_MAX` RMS inputs.
 
 `clip_saturation_differential.c` checks 100,000 deterministic blocks against direct endpoint counting and an independent nearest-even rational reference for the Q16.16 saturation ratio. It includes empty/null handling for the count operation, failure preservation, and an all-saturated boundary block.
+
+`nco_frequency_word_differential.c` checks 100,000 deterministic valid frequency/sample-rate pairs against the exact rational Q0.32 result with nearest-even rounding. Boundary cases include zero frequency, maximum rate, invalid rate/frequency pairs, and the Nyquist half-turn increment.

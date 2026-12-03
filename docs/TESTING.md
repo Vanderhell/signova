@@ -14,9 +14,9 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain
 
 | Compiler | Debug | Release |
 |---|---:|---:|
-| GCC 16.1.0 | 149/149 PASS | 149/149 PASS |
-| MSVC 19.42.34444 | 148/148 PASS | 148/148 PASS |
-| ClangCL 19.1.5 | 148/148 PASS | 148/148 PASS |
+| GCC 16.1.0 | 150/150 PASS | 150/150 PASS |
+| MSVC 19.42.34444 | 149/149 PASS | 149/149 PASS |
+| ClangCL 19.1.5 | 149/149 PASS | 149/149 PASS |
 
 The suite directly calls all 79 public APIs. It includes per-header C compilation and aggregate C++ inclusion/link checks. Optional wide-integer tests are included when the compiler and runtime support them.
 
@@ -31,3 +31,5 @@ The Goertzel phase regression test includes `{-3, 2}` with coefficient `32767`: 
 `clip_saturation_differential.c` checks 100,000 deterministic blocks against direct endpoint counting and an independent nearest-even rational reference for the Q16.16 saturation ratio. It includes empty/null handling for the count operation, failure preservation, and an all-saturated boundary block.
 
 `nco_frequency_word_differential.c` checks 100,000 deterministic valid frequency/sample-rate pairs against the exact rational Q0.32 result with nearest-even rounding. Boundary cases include zero frequency, maximum rate, invalid rate/frequency pairs, and the Nyquist half-turn increment.
+
+`fft_butterfly_differential.c` checks 100,000 deterministic complex input/twiddle tuples against a widened integer complex-multiply and quotient/remainder nearest-even reference. It covers both outputs, half-way rounding, invalid twiddle bounds, null pointers, and aliased output pointers.

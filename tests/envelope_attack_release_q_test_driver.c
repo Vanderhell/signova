@@ -2,6 +2,16 @@
 #include <inttypes.h>
 #include <stdio.h>
 
+#ifdef ESP_PLATFORM
+int main(void)
+{
+    signova_envelope_attack_release_q_state state = SIGNOVA_ENVELOPE_ATTACK_RELEASE_Q_STATE_INIT;
+    if (!signova_envelope_attack_release_q(INT32_MIN, UINT32_C(65536), UINT32_C(65536), &state)) return 1;
+    if (!state.initialized || state.magnitude != UINT32_C(2147483648)) return 2;
+    if (!signova_envelope_attack_release_q(0, UINT32_C(65536), UINT32_C(65536), &state)) return 3;
+    return state.magnitude == 0u ? 0 : 4;
+}
+#else
 int main(void)
 {
     uint32_t initialized, magnitude, attack, release, count, i;
@@ -20,3 +30,5 @@ int main(void)
     }
     return 0;
 }
+
+#endif

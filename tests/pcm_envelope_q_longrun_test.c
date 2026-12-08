@@ -1,5 +1,6 @@
 #include <signova/signova_pcm_envelope_q.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
 
 int main(void)
@@ -24,7 +25,7 @@ int main(void)
         if (state > previous) return 4;
     }
     if (state > 32768u) return 8;
-    printf("PASS: 1M-step attack/release is monotone; 1-LSB alpha deadband reached (attack=%u, release=%u)\n",
+    printf("PASS: 1M-step attack/release is monotone; 1-LSB alpha deadband reached (attack=%" PRIu32 ", release=%" PRIu32 ")\n",
            previous, state);
     return 0;
 }

@@ -2,7 +2,7 @@
 
 Signova exposes **79 callable C functions** across 78 operation headers. The aggregate `<signova/signova.h>` includes all operations.
 
-The signature lines and any adjacent contract comments are transcribed from the public headers. Short purpose summaries may restate the operation name and representation; they do not add guarantees. Where a header does not specify a range, rounding rule, aliasing rule, or failure guarantee, no additional guarantee is implied. Several mathematical contracts still need a complete independent review; see [Audit](AUDIT.md).
+The signature lines and any adjacent contract comments are transcribed from the public headers. Short purpose summaries may restate the operation name and representation; they do not add guarantees. Where a header does not specify a range, rounding rule, aliasing rule, or failure guarantee, no additional guarantee is implied.
 
 ## `signova_ac_dc_offset_q15`
 
@@ -586,7 +586,7 @@ bool signova_signal_abs_mean_i32(const int32_t *samples, uint32_t count, uint32_
 
 Operation: signal abs mean I32. Input/output units and representation are indicated by the parameter names and integer-width suffixes.
 
-Direct test: `tests/signal_abs_mean_differential.c` covers INT32_MIN/INT32_MAX, zero and nearest-even midpoint cases, invalid input/output preservation, and 100,000 fixed-seed full-width blocks of 1–16 samples against an independent widened absolute-sum reference. GCC, MSVC and ClangCL Debug/Release targeted CTests passed.
+Direct test: `tests/signal_abs_mean_differential.c` covers INT32_MIN/INT32_MAX, zero and nearest-even midpoint cases, invalid input/output preservation, and 100,000 fixed-seed full-width blocks of 1â€“16 samples against an independent widened absolute-sum reference. GCC, MSVC and ClangCL Debug/Release targeted CTests passed.
 
 ## `signova_signal_ac_rms_i32`
 

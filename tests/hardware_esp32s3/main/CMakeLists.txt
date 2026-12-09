@@ -1,4 +1,4 @@
-﻿set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
+set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
 set(HW_TEST_SOURCES
 "${ROOT}/tests/boxcar_filter_i32_test_boxcar.c"
 "${ROOT}/tests/chirp_linear_step_q_test_chirp_linear.c"
@@ -150,12 +150,22 @@ set(HW_LIBRARY_SOURCES
 "${ROOT}/src/window_gain_coherent_q.c"
 "${ROOT}/src/window_sum_q.c"
 )
-idf_component_register(SRCS "runner.c" "hw_trace.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
+option(HW_PROFILE_MODE "Enable library cycle profiling" OFF)
+set(HW_PROFILE_SOURCES)
+if(HW_PROFILE_MODE)
+  list(APPEND HW_PROFILE_SOURCES "hw_trace.c")
+endif()
+idf_component_register(SRCS "runner.c" ${HW_PROFILE_SOURCES} ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   INCLUDE_DIRS "${ROOT}/include" "${ROOT}/src" "${ROOT}/tests")
+if(HW_PROFILE_MODE)
+  set_source_files_properties("runner.c" PROPERTIES COMPILE_DEFINITIONS "HW_PROFILE_MODE")
+endif()
 set_source_files_properties("runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG")
-set_source_files_properties(${HW_LIBRARY_SOURCES}
-  PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG;-finstrument-functions" )
+if(HW_PROFILE_MODE)
+  set_source_files_properties(${HW_LIBRARY_SOURCES}
+    PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG;-finstrument-functions")
+endif()
 set_source_files_properties("${ROOT}/tests/boxcar_filter_i32_test_boxcar.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_0)
 set_source_files_properties("${ROOT}/tests/chirp_linear_step_q_test_chirp_linear.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_1)
 set_source_files_properties("${ROOT}/tests/chirp_log_step_q_test_chirp_log.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_2)
